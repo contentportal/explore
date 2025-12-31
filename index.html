@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>X-PREMIUM | Official Gallery</title>
+
+<style>
+/* মূল বডি স্টাইল */
+body {
+    background: #050505;
+    color: #fff;
+    font-family: 'Segoe UI', Roboto, sans-serif;
+    margin: 0;
+    overflow-x: hidden;
+}
+
+/* ===== প্রিমিয়াম ভেরিফিকেশন স্ক্রিন (Enhanced) ===== */
+#verify-screen {
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+/* ব্যাকগ্রাউন্ড স্লাইডার উইথ জুম অ্যানিমেশন */
+.bg-slide {
+    position: absolute;
+    inset: 0;
+    background-size: cover;
+    background-position: center;
+    filter: blur(18px) brightness(0.22);
+    transform: scale(1.2);
+    opacity: 0;
+    transition: opacity 2s ease-in-out, transform 10s linear;
+}
+.bg-slide.active { 
+    opacity: 1; 
+    transform: scale(1); /* জুম আউট ইফেক্ট */
+}
+
+/* গ্লাস বক্স উইথ নিয়ন গ্লো */
+.v-box {
+    background: rgba(20, 20, 20, 0.6);
+    backdrop-filter: blur(30px);
+    -webkit-backdrop-filter: blur(30px);
+    padding: 60px 40px;
+    border-radius: 35px;
+    border: 1px solid rgba(255, 0, 80, 0.5);
+    width: 90%;
+    max-width: 450px;
+    text-align: center;
+    box-shadow: 0 0 50px rgba(255, 0, 80, 0.2), inset 0 0 20px rgba(255, 255, 255, 0.05);
+    position: relative;
+    z-index: 2;
+    animation: floating 4s ease-in-out infinite; /* ভাসমান এনিমেশন */
+}
+
+@keyframes floating {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-15px); }
+}
+
+/* টাইটেল এনিমেশন */
+.v-box h1 {
+    font-size: 40px;
+    margin-bottom: 15px;
+    background: linear-gradient(90deg, #ff0050, #ff4d00, #ff0050);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-weight: 900;
+    letter-spacing: 3px;
+    animation: shine 3s linear infinite;
+}
+
+@keyframes shine {
+    to { background-position: 200% center; }
+}
+
+/* ভাইব্রেটিং বাটন */
+.v-btn {
+    background: linear-gradient(45deg, #ff0050, #ff4d00);
+    color: #fff;
+    border: none;
+    padding: 22px;
+    font-size: 22px;
+    font-weight: bold;
+    border-radius: 18px;
+    cursor: pointer;
+    width: 100%;
+    margin-top: 25px;
+    box-shadow: 0 10px 30px rgba(255, 0, 80, 0.5);
+    transition: 0.4s;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    position: relative;
+    overflow: hidden;
+}
+
+/* বাটনের ভেতর দিয়ে একটি আলো যাওয়ার ইফেক্ট */
+.v-btn::after {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -60%;
+    width: 20%;
+    height: 200%;
+    background: rgba(255,255,255,0.4);
+    transform: rotate(30deg);
+    transition: 0s;
+}
+
+.v-btn:hover::after {
+    left: 120%;
+    transition: 0.7s;
+}
+
+.v-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 15px 40px rgba(255, 0, 80, 0.7);
+}
+
+/* ১৮+ ওয়ার্নিং সার্কেল */
+.age-badge {
+    display: inline-block;
+    border: 2px solid #ff0050;
+    color: #ff0050;
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    line-height: 50px;
+    font-weight: bold;
+    margin-bottom: 15px;
+    font-size: 20px;
+}
+
+/* গ্যালারি সেকশন (অপরিবর্তিত) */
+header {
+    background: #0c0c0c;
+    padding: 15px 5%;
+    border-bottom: 2px solid #ff0050;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 999;
+}
+.logo { color: #ff0050; font-size: 28px; font-weight: bold; }
+.logo span { background: #ff0050; color: #fff; padding: 2px 8px; border-radius: 6px; }
+.container { padding: 40px 5%; }
+.video-grid { display: grid; grid-template-columns: repeat(1, 1fr); gap: 30px; }
+@media(min-width: 600px) { .video-grid { grid-template-columns: repeat(2, 1fr); } }
+@media(min-width: 1024px) { .video-grid { grid-template-columns: repeat(3, 1fr); } }
+.video-card { background: #111; border-radius: 15px; overflow: hidden; cursor: pointer; transition: 0.4s; border: 1px solid #222; }
+.video-card:hover { border-color: #ff0050; transform: translateY(-10px); box-shadow: 0 15px 30px rgba(255, 0, 80, 0.2); }
+.thumb-container { position: relative; padding-top: 56.25%; }
+.thumb { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background-size: cover; background-position: center; }
+.duration { position: absolute; bottom: 10px; right: 10px; background: rgba(0,0,0,0.8); padding: 3px 8px; border-radius: 5px; font-size: 12px; }
+.v-info { padding: 20px; }
+.v-title { font-size: 16px; font-weight: 600; margin-bottom: 10px; color: #f0f0f0; }
+.v-meta { display: flex; justify-content: space-between; font-size: 13px; color: #888; }
+.hd-tag { color: #4CAF50; font-weight: bold; border: 1px solid #4CAF50; padding: 0 4px; border-radius: 3px; }
+footer { text-align: center; color: #444; padding: 60px; font-size: 14px; border-top: 1px solid #1a1a1a; }
+</style>
+</head>
+
+<body>
+
+<div id="verify-screen">
+    <div class="bg-slide active" style="background-image:url('bg/verify1.jpg')"></div>
+    <div class="bg-slide" style="background-image:url('bg/verify2.jpg')"></div>
+    
+    <div class="v-box">
+        <div class="age-badge">18+</div>
+        <h1>🔐Private Content Access🔐</h1>
+        <p style="color:#ddd; font-size:16px; line-height: 1.5;">This website is restricted to adults only. <br>Please confirm your age to view the exclusive gallery.</p>
+        <button class="v-btn" onclick="openApp()">I AM 18+ ENTER</button>
+        <p style="margin-top:20px; font-size:11px; color:#777; text-transform: uppercase;">By clicking, you agree to our Terms and Privacy Policy.</p>
+    </div>
+</div>
+
+<div id="main-content" style="display:none;">
+    <header>
+        <div class="logo">X-<span>PREMIUM</span></div>
+        <div style="color:#ff0050; font-size:12px; font-weight:bold; letter-spacing:1px; display: flex; align-items: center;">
+            <span style="height: 8px; width: 8px; background: #ff0050; border-radius: 50%; display: inline-block; margin-right: 5px; animation: pulse 1s infinite;"></span> LIVE UPDATES
+        </div>
+    </header>
+
+    <div class="container">
+        <h2 style="border-left:5px solid #ff0050; padding-left:15px; margin-bottom:40px; font-size:24px;">Recommended For You</h2>
+        <div class="video-grid" id="gallery"></div>
+    </div>
+
+    <footer>&copy; 2026 X-PREMIUM NETWORK | 2257 Record Keeping Compliance</footer>
+</div>
+
+<script>
+/* স্লাইডার লজিক (Smooth Transitions) */
+const slides = document.querySelectorAll('.bg-slide');
+let current = 0;
+setInterval(() => {
+    slides[current].classList.remove('active');
+    current = (current + 1) % slides.length;
+    slides[current].classList.add('active');
+}, 5000);
+
+/* লিঙ্ক সেটিংস */
+var link1="https://www.effectivegatecpm.com/gmm2vw204?key=694ab3a014ec97ea8dbfa22086cc8d5c";
+var link2="https://www.effectivegatecpm.com/qf5vkzxfg?key=70f467273b308353465cecd9d264d990";
+var link3="https://www.effectivegatecpm.com/ccszgdgdas?key=73212bf4568546a7a419052c84f1b620";
+var telegram="https://t.me/updatebooster";
+
+/* ১৫টি ভিডিও ডাটা */
+var myVideos = [
+    { img: "preview/1.jpg", title: "Premium Private Session 01", views: "3.2M", time: "12:45" },
+    { img: "preview/2.jpg", title: "Exclusive Bedroom Leak 02", views: "1.1M", time: "08:20" },
+    { img: "preview/3.jpg", title: "Hidden Camera Highlights 03", views: "2.5M", time: "15:10" },
+    { img: "preview/4.jpg", title: "Top Rated Viral Video 04", views: "4.9M", time: "10:35" },
+    { img: "preview/5.jpg", title: "Premium Model Special 05", views: "900K", time: "11:50" },
+    { img: "preview/6.jpg", title: "Late Night Hotel Party 06", views: "3.8M", time: "14:22" },
+    { img: "preview/7.jpg", title: "Exclusive Member Content 07", views: "1.5M", time: "09:15" },
+    { img: "preview/8.jpg", title: "Private Suite Recording 08", views: "2.1M", time: "13:40" },
+    { img: "preview/9.jpg", title: "Beach Side Hot Scene 09", views: "5.5M", time: "16:05" },
+    { img: "preview/10.jpg", title: "Midnight Fun Session 10", views: "1.2M", time: "12:12" },
+    { img: "preview/11.jpg", title: "Premium Casting Call 11", views: "850K", time: "10:55" },
+    { img: "preview/12.jpg", title: "Unseen Private VLOG 12", views: "2.7M", time: "07:30" },
+    { img: "preview/13.jpg", title: "Top Trending Secret 13", views: "3.2M", time: "11:15" },
+    { img: "preview/14.jpg", title: "Luxury Villa Party 14", views: "6.0M", time: "18:20" },
+    { img: "preview/15.jpg", title: "Final Premium Collection 15", views: "1.8M", time: "09:45" }
+];
+
+var totalClicks = 0;
+
+function loadGallery(){
+    const gallery = document.getElementById('gallery');
+    let html = '';
+    myVideos.forEach(v => {
+        html += `
+        <div class="video-card" onclick="handleInteraction()">
+            <div class="thumb-container">
+                <div class="thumb" style="background-image:url('${v.img}')"></div>
+                <div class="duration">${v.time}</div>
+            </div>
+            <div class="v-info">
+                <div class="v-title">${v.title}</div>
+                <div class="v-meta">
+                    <span>${v.views} views</span>
+                    <span><span class="hd-tag">HD</span> 99%</span>
+                </div>
+            </div>
+        </div>`;
+    });
+    gallery.innerHTML = html;
+}
+
+function openApp(){
+    window.open(link1,'_blank');
+    document.getElementById('verify-screen').style.display='none';
+    document.getElementById('main-content').style.display='block';
+    loadGallery();
+    totalClicks=1;
+}
+
+function handleInteraction(){
+    totalClicks++;
+    if(totalClicks===2) window.open(link2,'_blank');
+    else if(totalClicks===3) window.open(link3,'_blank');
+    else window.open(telegram,'_blank');
+}
+</script>
+
+</body>
+</html>
